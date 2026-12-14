@@ -14,7 +14,7 @@ export const SITE = {
   publicPath: BASE_PATH || DEFAULT_PATH,
   tagline: "What is the latitude and longitude of my address?",
   description:
-    "Convert any street address into latitude and longitude, or turn coordinates back into a readable address. Free forward and reverse geocoding, no sign-up, powered by the Positionstack API.",
+    "Convert any street address to latitude and longitude, or coordinates back to an address. Free forward and reverse geocoding, powered by Positionstack.",
   locale: "en_US",
 } as const;
 

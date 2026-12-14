@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     "free geocoding tool",
     "positionstack",
   ],
-  alternates: { canonical: "/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
     url: SITE_URL,

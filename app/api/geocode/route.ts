@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { loggedFetch, withApiLogging } from '@/lib/logger';
 
-export async function GET(request: NextRequest) {
+export const GET = withApiLogging('GET /api/geocode', async (request: NextRequest) => {
   const searchParams = request.nextUrl.searchParams;
   const query = searchParams.get('query');
   const type = searchParams.get('type') || 'forward';
@@ -19,7 +20,7 @@ export async function GET(request: NextRequest) {
     const endpoint = type === 'reverse' ? 'reverse' : 'forward';
     const apiUrl = `http://api.positionstack.com/v1/${endpoint}?access_key=${apiKey}&query=${encodeURIComponent(query)}`;
     
-    const response = await fetch(apiUrl);
+    const response = await loggedFetch(`upstream:positionstack-${endpoint}`, apiUrl);
     const data = await response.json();
 
     if (!response.ok || data.error) {
@@ -35,4 +36,4 @@ export async function GET(request: NextRequest) {
     console.error('Geocoding Proxy Error:', error);
     return NextResponse.json({ error: 'Internal server error during geocoding' }, { status: 500 });
   }
-}
+});
